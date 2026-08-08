@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Impact Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Network Impact Calculator</h1>
+        <p class="subtitle">Calculate current service impact &amp; % network impact</p>
+
+        <div class="main-layout">
+            <!-- LEFT PANEL - Inputs -->
+            <div class="input-panel">
+                <!-- Service Type -->
+                <div class="section">
+                    <label for="serviceType">Service Type</label>
+                    <select id="serviceType">
+                        <option value="">-- Select Service --</option>
+                        <option value="voice">Voice</option>
+                        <option value="sms">SMS</option>
+                        <option value="data">Data (Gy/Gx/Policy)</option>
+                        <option value="refill">Refill / Recharge</option>
+                        <option value="esySy">ESy / Sy</option>
+                        <option value="scap">SCAP</option>
+                    </select>
+                </div>
+
+                <!-- Node BHCA Entries -->
+                <div class="section">
+                    <label>Enter BHCA for Each Node</label>
+                    <span class="hint">Enter current BHCA of each node. Click "+ Add Node" for more.</span>
+                    <div id="bhcaEntries">
+                        <div class="bhca-row">
+                            <input type="text" class="node-name" placeholder="Node name">
+                            <input type="number" class="node-bhca" placeholder="BHCA">
+                        </div>
+                    </div>
+                    <button class="btn-add-node" onclick="addNodeEntry()">+ Add Node</button>
+                    <button class="btn-remove-node" onclick="removeLastNode()">− Remove Last</button>
+                    <div class="total-display">
+                        <span>Total Network BHCA: </span>
+                        <span id="totalBHCADisplay">0</span>
+                    </div>
+                </div>
+
+                <!-- Impacted Node Selection -->
+                <div class="section">
+                    <label>Select Impacted Node(s)</label>
+                    <span class="hint">Tick the node(s) where rejection/issue is ongoing</span>
+                    <div id="impactedCheckboxes">
+                        <p class="hint">Add nodes above to see them here</p>
+                    </div>
+                    <div class="total-display impacted">
+                        <span>Impacted Node(s) BHCA: </span>
+                        <span id="impactedBHCADisplay">0</span>
+                    </div>
+                </div>
+
+                <!-- Rejection % -->
+                <div class="section">
+                    <label for="rejectionPercent">Current Rejection % on Impacted Node(s)</label>
+                    <input type="number" id="rejectionPercent" min="0" max="100" placeholder="e.g., 100 for full, 30 for partial">
+                    <span class="hint">Live rejection % observed on the impacted node(s)</span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="buttons">
+                    <button onclick="calculateImpact()">Calculate Impact</button>
+                    <button class="btn-clear" onclick="clearForm()">Clear All</button>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL - Results -->
+            <div class="result-panel">
+                <div class="result-section" id="resultSection">
+                    <p class="waiting-text">Results will appear here after calculation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
